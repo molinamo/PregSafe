@@ -1,0 +1,13 @@
+{
+  "revision": "A2-static-fit-prototype",
+  "units": "mm",
+  "case": {"width":128.0,"depth":76.0,"base_height":30.0,"floor":2.0,"wall":2.0,"lid":2.4,"corner_radius":4.0},
+  "esp32": {"x":9.0,"y":8.8,"length":63.4,"width":28.2,"total_height":13.4,"without_pins":7.7,"pin_bottom_z":2.5,"pcb_thickness_assumed":1.6},
+  "battery": {"x":9.0,"y":44.0,"length":68.0,"diameter":19.0,"max_width":23.0,"reserved_height":23.0,"z":2.6},
+  "buzzer": {"x":89.5,"y":48.0,"length_without_pins":31.9,"width":13.0,"height":12.6,"cylinder_diameter":12.2,"z":4.0,"pin_and_wire_allowance":12.5},
+  "button": {"x":20.0,"y":18.0,"base_length":12.0,"base_width":12.0,"base_height":3.8,"cap_diameter":6.7,"cap_height":4.1,"hole_diameter":7.3,"pocket_clearance_total":0.5},
+  "led": {"x":40.0,"y":18.0,"diameter":3.0,"hole_diameter":3.3},
+  "charge_plate": {"x_center":24.0,"z_center":13.0,"width":26.0,"height":16.0,"thickness":2.0,"opening_width":16.0,"opening_height":10.0,"usb_access_width_assumed":10.8,"usb_access_height_assumed":5.2},
+  "fsr_exit": {"y":18.0,"width":8.0,"depth":6.0},
+  "fit": {"part_clearance_per_side":0.4,"lid_lip_clearance_per_side":0.3,"main_screw_clearance":2.9,"main_pilot":2.1,"small_screw_clearance":2.3,"small_pilot":1.6}
+}
