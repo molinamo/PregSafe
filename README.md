@@ -37,11 +37,11 @@ ESP32 将持续分析这两类信号。**压力分布异常或姿态异常，任
 
 | 目录 | 当前内容 |
 | --- | --- |
-| [code](./code/) | [单路压力读数](./code/FSR_Single/FSR_Single.ino) · [按钮启停与 LED 超阈值提示](./code/FSR_Button_LED/FSR_Button_LED.ino) |
-| [appearance](./appearance/README.md) | [A2 平放式](./appearance/A2/) 和 [A5 侧立式](./appearance/A5/) 主机盒的设计对比、3D 模型与打印文件 |
-| [hardware](./hardware/) | 为电路图、接线说明和完整物料清单预留 |
+| [code](./code/) | [单路压力读数](./code/FSR_Single/FSR_Single.ino) · [按钮启停与 LED 超阈值提示](./code/FSR_Button_LED/FSR_Button_LED.ino) · [六路压力采集](./code/FSR_Six/FSR_Six.ino) |
+| [appearance](./appearance/) | [A2](./appearance/A2/) → [A5](./appearance/A5/) → [A6](./appearance/A6/) → [A7](./appearance/A7/) → [A8 最新底壳](./appearance/A8/)，含改动原因和打印文件 |
+| [hardware](./hardware/) | ESP32-S3 接线图 04 与分压电阻位置说明 |
 
-两个测试程序的串口波特率均为 `115200`。按钮示例中，单路 ADC 读数大于 `2800` 时 LED 亮起。这个值仅用于测试指示灯，不能用来判断安全带是否佩戴正确。
+三个测试程序的串口波特率均为 `115200`。按钮示例中，单路 ADC 读数大于 `2800` 时 LED 亮起。这个值仅用于测试指示灯，不能用来判断安全带是否佩戴正确。
 
 ## 使用限制
 
