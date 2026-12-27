@@ -2,7 +2,9 @@
 
 PregSafe 是一款面向孕期驾驶员和乘客的 ESP32 硬件原型。我们希望在整个行程中持续监测安全带的受力和姿态变化。当任一信号出现异常时，设备会通过指示灯和蜂鸣器提醒使用者检查安全带的位置。
 
-**当前进度** · 已有单路压力采集、按钮启停和 LED 提示的测试程序。六路压力采集、姿态检测和声光报警仍待集成与验证。
+**当前进度** · 已完成六路 FSR、按钮、磁簧开关、三色指示灯和有源蜂鸣器的面包板联调。无线 IMU 与佩戴判断算法仍待验证。
+
+[完整版程序](./code/PregSafe_Bench/PregSafe_Bench.ino) · [整板接线图](./hardware/PregSafe-Bench/PregSafe-Bench.png) · [测试流程与记录表](./hardware/PregSafe-Bench/测试流程.md) · [下载完整测试包](./hardware/PregSafe-Bench/PregSafe-Bench.zip?raw=true)
 
 ## 为什么做 PregSafe
 
@@ -29,7 +31,8 @@ ESP32 将持续分析这两类信号。**压力分布异常或姿态异常，任
 | 惯性测量单元（IMU） | 1 | 感知倾角和运动变化 |
 | LED 指示灯 | 3 | 显示工作状态和异常提示 |
 | 蜂鸣器（Buzzer） | 1 | 发出声音提醒 |
-| 按钮（Push Button） | 1 | 启动或停止测量 |
+| 按钮（Push Button） | 1 | 联调程序中短按切换声光联动，长按自检 |
+| 磁簧开关 | 1 | 检测触点的开闭变化 |
 | 弹簧环 | 1 | 机械结构件 |
 | 5 V 电池 | 1 | 为主机供电 |
 
@@ -37,11 +40,11 @@ ESP32 将持续分析这两类信号。**压力分布异常或姿态异常，任
 
 | 目录 | 当前内容 |
 | --- | --- |
-| [code](./code/) | [单路压力读数](./code/FSR_Single/FSR_Single.ino) · [按钮启停与 LED 超阈值提示](./code/FSR_Button_LED/FSR_Button_LED.ino) · [六路压力采集](./code/FSR_Six/FSR_Six.ino) |
+| [code](./code/) | [单路压力读数](./code/FSR_Single/FSR_Single.ino) · [按钮启停与 LED 超阈值提示](./code/FSR_Button_LED/FSR_Button_LED.ino) · [六路压力采集](./code/FSR_Six/FSR_Six.ino) · [有线模块联调](./code/PregSafe_Bench/PregSafe_Bench.ino) |
 | [appearance](./appearance/) | [A2](./appearance/A2/) → [A5](./appearance/A5/) → [A6](./appearance/A6/) → [A7](./appearance/A7/) → [A8 最新底壳](./appearance/A8/)，含改动原因和打印文件 |
-| [hardware](./hardware/) | ESP32-S3 接线图 04 与分压电阻位置说明 |
+| [hardware](./hardware/) | ESP32-S3 接线图 04、分压电阻位置说明与[面包板测试资料](./hardware/PregSafe-Bench/) |
 
-三个测试程序的串口波特率均为 `115200`。按钮示例中，单路 ADC 读数大于 `2800` 时 LED 亮起。这个值仅用于测试指示灯，不能用来判断安全带是否佩戴正确。
+四个测试程序的串口波特率均为 `115200`。按钮示例中，单路 ADC 读数大于 `2800` 时 LED 亮起。这个值仅用于测试指示灯，不能用来判断安全带是否佩戴正确。
 
 ## 使用限制
 
