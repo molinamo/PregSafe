@@ -2,9 +2,9 @@
 
 PregSafe 是一款面向孕期驾驶员和乘客的 ESP32 硬件原型。我们希望在整个行程中持续监测安全带的受力和姿态变化。当任一信号出现异常时，设备会通过指示灯和蜂鸣器提醒使用者检查安全带的位置。
 
-**当前台架版 [V4](./code/PregSafe_GatedV4/README.md)** · [下载 Arduino 工程](./hardware/firmware/PregSafe_GatedV4.zip?raw=true) · [单文件源码](./code/PregSafe_GatedV4/PregSafe_GatedV4.ino) · [各版测试问题与改进清单](./code/README.md) · [历史源码包](./hardware/firmware/PregSafe-history.zip?raw=true)
+**当前台架版 [V5](./code/PregSafe_GatedV5/README.md)** · [下载 Arduino 工程](./hardware/firmware/PregSafe_GatedV5.zip?raw=true) · [单文件源码](./code/PregSafe_GatedV5/PregSafe_GatedV5.ino) · [各版测试问题与改进清单](./code/README.md) · [截至 V4 的历史源码包](./hardware/firmware/PregSafe-history.zip?raw=true)
 
-门磁合上后，ESP32-S3 同时监测六路 FSR 和带上的 WT901PWIFI。各路压力独立建立参考。长按按钮 3 秒后保持稳定 1 秒可重设参考。短按松开后进入深度睡眠，开合门磁不会重启。按 RST/EN 或重新供电可重新启动。
+装盒后用 GPIO47 同一个按钮开关机。短按松开停测，再按约半秒并松开即可重启。门磁无法唤醒主机。运行时合上门磁开始监测六路压力和带上的 IMU，长按 3 秒后保持稳定 1 秒可重新校准。
 
 | 版本 | 关键变化 |
 | --- | --- |
@@ -12,8 +12,9 @@ PregSafe 是一款面向孕期驾驶员和乘客的 ESP32 硬件原型。我们�
 | [V2](./code/PregSafe_GatedV2/) | 将姿态参考与压力参考分开，解决 IMU 有数据却无法触发报警的问题 |
 | [V3](./code/PregSafe_GatedV3/) | 增加手动校准反馈和 FSR1 临时隔离，作为过渡版保留 |
 | [V4](./code/PregSafe_GatedV4/) | 按各路相对变化报警，短按关机，门磁不能唤醒 |
+| [V5](./code/PregSafe_GatedV5/) | 装盒后用原按钮重新开机，无需改线、复位或重新供电 |
 
-**验证进度** · V4 已完成 ESP32-S3 编译和 [12 组模拟测试](./tests/gated-v4/)。样机整体反馈良好。FSR1 空载高值仍需定位，实板深睡状态和休眠电流仍待记录。临时隔离不代表硬件故障已修复。
+**验证进度** · V5 已通过 ESP32-S3 编译，样机实测确认同键开关机可用。[按键模拟](./tests/gated-v5/check.cjs)通过 16 组组合和长按校准检查。待机电流未测，FSR1 空载高值原因仍需定位。
 
 ### 分项测试
 
@@ -48,7 +49,7 @@ ESP32 将持续分析这两类信号。**压力分布异常或姿态异常，任
 | 惯性测量单元（IMU） | 1 | 感知倾角和运动变化 |
 | LED 指示灯 | 3 | 显示工作状态和异常提示 |
 | 蜂鸣器（Buzzer） | 1 | 发出声音提醒 |
-| 按钮（Push Button） | 1 | V4 短按松开关机，长按 3 秒重设参考 |
+| 按钮（Push Button） | 1 | V5 短按停测，再按开机。运行时长按 3 秒重设参考 |
 | 磁簧开关 | 1 | 合上启动监测，分开停止采样，关机时无效 |
 | 弹簧环 | 1 | 机械结构件 |
 | 5 V 电池 | 1 | 为主机供电 |
@@ -57,7 +58,7 @@ ESP32 将持续分析这两类信号。**压力分布异常或姿态异常，任
 
 | 目录 | 当前内容 |
 | --- | --- |
-| [code](./code/) | [各版测试与改进](./code/README.md) · [V4 联调程序](./code/PregSafe_GatedV4/) · [单路压力读数](./code/FSR_Single/FSR_Single.ino) · [按钮启停与 LED 超阈值提示](./code/FSR_Button_LED/FSR_Button_LED.ino) · [六路压力采集](./code/FSR_Six/FSR_Six.ino) · [有线模块联调](./code/PregSafe_Bench/PregSafe_Bench.ino) · [无线 IMU 读数](./code/WT901P_Readable/WT901P_Readable.ino) |
+| [code](./code/) | [各版测试与改进](./code/README.md) · [V5 联调程序](./code/PregSafe_GatedV5/) · [单路压力读数](./code/FSR_Single/FSR_Single.ino) · [按钮启停与 LED 超阈值提示](./code/FSR_Button_LED/FSR_Button_LED.ino) · [六路压力采集](./code/FSR_Six/FSR_Six.ino) · [有线模块联调](./code/PregSafe_Bench/PregSafe_Bench.ino) · [无线 IMU 读数](./code/WT901P_Readable/WT901P_Readable.ino) |
 | [appearance](./appearance/) | [A2](./appearance/A2/) → [A5](./appearance/A5/) → [A6](./appearance/A6/) → [A7](./appearance/A7/) → [A8](./appearance/A8/) → [A8 最终使用版](./appearance/A8-final/)，含改动原因和打印文件 |
 | [hardware](./hardware/) | ESP32-S3 接线图 04、分压电阻位置说明与[面包板测试资料](./hardware/PregSafe-Bench/) |
 
