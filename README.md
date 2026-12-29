@@ -1,5 +1,7 @@
 # PregSafe｜孕期三点式安全带佩戴监测器
 
+[V5 运行逻辑与灯光速查表](./code/PregSafe_GatedV5/LOGIC.md) · 报警阈值、蜂鸣节奏、门磁与校准
+
 PregSafe 是一款面向孕期驾驶员和乘客的 ESP32 硬件原型。我们希望在整个行程中持续监测安全带的受力和姿态变化。当任一信号出现异常时，设备会通过指示灯和蜂鸣器提醒使用者检查安全带的位置。
 
 **当前台架版 [V5](./code/PregSafe_GatedV5/README.md)** · [下载 Arduino 工程](./hardware/firmware/PregSafe_GatedV5.zip?raw=true) · [单文件源码](./code/PregSafe_GatedV5/PregSafe_GatedV5.ino) · [各版测试问题与改进清单](./code/README.md) · [截至 V4 的历史源码包](./hardware/firmware/PregSafe-history.zip?raw=true)

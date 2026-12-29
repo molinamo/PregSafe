@@ -1,5 +1,7 @@
 # PregSafe V5 同键开关机
 
+[V5 运行逻辑与灯光速查表](./LOGIC.md) · 报警阈值、蜂鸣节奏、门磁与校准
+
 [下载 Arduino 工程](../../hardware/firmware/PregSafe_GatedV5.zip?raw=true) · [版本清单](../README.md)
 
 V4 深度睡眠后只能按 RST 或重新供电。装盒后这两项操作都不方便。V5 保留 GPIO47 的按钮和原焊线。
